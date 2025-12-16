@@ -47,3 +47,9 @@ def registered_user(api_manager, test_user):
     test_user['id'] = response['id']
     return test_user
 
+@pytest.fixture(scope='function')
+def login_registered_user(api_manager, registered_user):
+    response = api_manager.auth_api.login_user(registered_user).json()
+
+    return registered_user
+

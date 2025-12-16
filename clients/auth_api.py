@@ -1,6 +1,6 @@
 
 from custom_requester.custom_requester import CustomRequester
-from constants import LOGIN_ENDPOINT, REGISTER_ENDPOINT
+from constants import LOGIN_ENDPOINT, REGISTER_ENDPOINT, LOGOUT_ENDPOINT
 
 
 class AuthApi(CustomRequester):
@@ -49,3 +49,13 @@ class AuthApi(CustomRequester):
 
         token = response["accessToken"]
         self._update_session_headers({"authorization": "Bearer " + token})
+
+    def logout_user(self, expected_status=200):
+        """
+        logout пользователя
+        """
+        return self.send_request(
+            method="GET",
+            endpoint=LOGOUT_ENDPOINT,
+            expected_status=expected_status
+        )
